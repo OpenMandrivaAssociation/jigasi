@@ -1,0 +1,21 @@
+[Unit]
+Description=Jitsi Gateway for SIP
+Documentation=https://github.com/jitsi/jigasi
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jigasi
+Group=jitsi
+Environment=HOME=/var/lib/jigasi
+EnvironmentFile=-/etc/jitsi/jigasi/config
+ExecStart=/usr/share/jigasi/jigasi.sh --host=${JIGASI_HOST} --domain=${JIGASI_HOSTNAME} --logdir=/var/log/jitsi --configdir=/etc/jitsi --configdirname=jigasi ${JIGASI_OPTS}
+ExecStop=/usr/share/jigasi/graceful_shutdown.sh -p $MAINPID
+Restart=on-failure
+SuccessExitStatus=143
+TasksMax=65000
+LimitNOFILE=65000
+
+[Install]
+WantedBy=multi-user.target
